@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "template": {
+    "module": "../templates/adr.tsx",
+    "id": "bakeoff.Adr",
+    "version": "1.0.0",
+    "sha256": "c65557364330fe419fe3752892da60423bc92866b5c4e81f8bf4539e3b2d7e39"
+  },
+  "formats": [
+    "a4"
+  ],
+  "values": {
+    "number": 7,
+    "title": "Use zod for request validation in the API",
+    "purpose": "request validation in the API",
+    "status": "accepted",
+    "date": "2026-11-29",
+    "deciders": "Platform team (sample)",
+    "context": "Our API checks request bodies by hand in each handler, and the checks have drifted from the TypeScript types. We want one schema per endpoint that validates at runtime and gives us the static type.",
+    "why": "zod infers the TypeScript type from the schema, has no dependencies, and is the most used of the three by far, so most of the team already knows it. valibot is lighter per import, but we would be the first on the team to learn it.",
+    "chosen": "zod",
+    "candidates": [
+      {
+        "name": "zod",
+        "system": "npm",
+        "version": "4.6.7",
+        "repo": "github.com/colinhacks/zod",
+        "flags": []
+      },
+      {
+        "name": "yup",
+        "system": "npm",
+        "version": "1.7.1",
+        "repo": "github.com/jquense/yup",
+        "flags": [
+          "No release for 14 months.",
+          "OpenSSF Scorecard's Maintained check: 0/10."
+        ]
+      },
+      {
+        "name": "valibot",
+        "system": "npm",
+        "version": "1.5.0",
+        "repo": "github.com/open-circle/valibot",
+        "flags": []
+      }
+    ],
+    "rows": [
+      {
+        "label": "Weekly downloads",
+        "cells": [
+          {
+            "text": "438.5M",
+            "best": true
+          },
+          {
+            "text": "15.2M",
+            "best": false
+          },
+          {
+            "text": "33M",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Latest release",
+        "cells": [
+          {
+            "text": "4.6.7, 48 days ago",
+            "best": true
+          },
+          {
+            "text": "1.7.1, 14 months ago",
+            "best": false
+          },
+          {
+            "text": "1.5.0, 3 months ago",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Versions in 12 months",
+        "cells": [
+          {
+            "text": "210",
+            "best": false
+          },
+          {
+            "text": "0",
+            "best": false
+          },
+          {
+            "text": "6",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Packages it brings in",
+        "cells": [
+          {
+            "text": "0",
+            "best": true
+          },
+          {
+            "text": "4",
+            "best": false
+          },
+          {
+            "text": "0",
+            "best": true
+          }
+        ]
+      },
+      {
+        "label": "Known advisories",
+        "cells": [
+          {
+            "text": "0",
+            "best": false
+          },
+          {
+            "text": "0",
+            "best": false
+          },
+          {
+            "text": "0",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Licence",
+        "cells": [
+          {
+            "text": "MIT",
+            "best": false
+          },
+          {
+            "text": "MIT",
+            "best": false
+          },
+          {
+            "text": "MIT",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "OpenSSF Scorecard",
+        "cells": [
+          {
+            "text": "5.1/10",
+            "best": true
+          },
+          {
+            "text": "3.1/10",
+            "best": false
+          },
+          {
+            "text": "not scored",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Repo stars",
+        "cells": [
+          {
+            "text": "44k",
+            "best": true
+          },
+          {
+            "text": "24k",
+            "best": false
+          },
+          {
+            "text": "9.1k",
+            "best": false
+          }
+        ]
+      },
+      {
+        "label": "Build provenance",
+        "cells": [
+          {
+            "text": "verified",
+            "best": true
+          },
+          {
+            "text": "none",
+            "best": false
+          },
+          {
+            "text": "verified",
+            "best": true
+          }
+        ]
+      }
+    ],
+    "consequences": [
+      "We take on zod's licence (MIT), and nothing it brings in.",
+      "We don't use yup or valibot; revisit this if zod stops being maintained."
+    ]
+  }
+}

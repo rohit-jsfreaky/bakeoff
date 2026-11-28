@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Bakeoff: an engineering notebook. White, slate ink, green for the best in each row. */
+:root {
+  --paper: #ffffff;
+  --wash: #f5f7fa;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #5b6577;
+  --line: #e2e8f0;
+  --rule: #cbd5e1;
+  --green: #15803d;
+  --mint: #dcfce7;
+  --amber: #92400e;
+  --amber-bg: #fef3c7;
+  --red: #b42318;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-green: var(--green);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-amber-bg: var(--amber-bg);
+  --color-red: var(--red);
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-martian), Menlo, monospace;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif; }
+::selection { background: var(--mint); }
+
+@layer components {
+  .label { font-weight: 600; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; font-weight: 600; font-size: 15px; padding: 8px 15px; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink:hover:not(:disabled) { background: #1e293b; }
+  .btn-line { background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); }
+  .btn-line:hover:not(:disabled) { border-color: var(--ink); }
+  .input { width: 100%; background: var(--paper); border: 1.5px solid var(--rule); border-radius: 6px; padding: 8px 12px; font-size: 15px; outline: none; transition: border-color 120ms ease; }
+  .input:focus { border-color: var(--green); }
+  .chip-pick { cursor: pointer; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-family: var(--font-martian), monospace; font-size: 13px; }
+  .chip-pick.is-on { border-color: var(--green); background: var(--mint); color: var(--green); }
+}
